@@ -1,10 +1,10 @@
-package main
+package main 
+
 import "core:fmt"
+
 main :: proc() {
-    fmt.println("====================================")
-    fmt.println(" Hello Siva! Odin is ready to roll! ")
-    fmt.println("====================================")
-    fmt.println("====================================")
-    fmt.println(" Hello Siva! Odin is ready to roll! ")
-    fmt.println("====================================")
+         playerName := "siva"
+         Speed := 100.0
+         fmt.println("playerName:", playerName)
+         fmt.println("Speed:", Speed)
 }
