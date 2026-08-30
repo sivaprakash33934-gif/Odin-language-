@@ -1,10 +1,13 @@
-package main
+package main 
 
 import "core:fmt"
 
 main :: proc() {
-    score  :=  50 
-    bones  := 20
-    total_score  :=  score  +  bones  
-    fmt.println("Total Score:", total_score)
+    total_score := 51
+    if total_score >= 50 {
+        fmt.println(" passed the level 🏆")
+    }
+    if total_score < 50 {
+        fmt.println(" failed the level 🔃")
+    }
 }
