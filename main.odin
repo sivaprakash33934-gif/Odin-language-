@@ -1,10 +1,10 @@
-package main 
+package main
 
 import "core:fmt"
 
 main :: proc() {
-         playerName := "siva"
-         Speed := 100.0
-         fmt.println("playerName:", playerName)
-         fmt.println("Speed:", Speed)
+    score  :=  50 
+    bones  := 20
+    total_score  :=  score  +  bones  
+    fmt.println("Total Score:", total_score)
 }
