@@ -1,12 +1,9 @@
 package main 
 
-import "core:fmt"
+import " core:fmt "
 
-multiply :: proc(a: int, b: int) -> int {
-    return a * b
-}
+names: [3]string = {"Arun", "Bala", "Chandru"}
 
 main :: proc() {
-    multiply_result := multiply(4, 5)
-    fmt.println("Result:", multiply_result)
+         fmt.println( names[0] )
 }
