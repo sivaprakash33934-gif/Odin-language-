@@ -2,12 +2,11 @@ package main
 
 import "core:fmt"
 
+multiply :: proc(a: int, b: int) -> int {
+    return a * b
+}
+
 main :: proc() {
-    total_score := 51
-    if total_score >= 50 {
-        fmt.println(" passed the level 🏆")
-    }
-    if total_score < 50 {
-        fmt.println(" failed the level 🔃")
-    }
+    multiply_result := multiply(4, 5)
+    fmt.println("Result:", multiply_result)
 }
