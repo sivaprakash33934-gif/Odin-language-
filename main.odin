@@ -2,15 +2,14 @@ package main
 
 import "core:fmt"
 
-Game :: struct {
-    name : string , 
-    score : int ,
+change_val :: proc(num: ^int) {
+    num^ = 100 
 }
 
 main :: proc() {
-    g1 := Game{name = "sive", score = 98}
+    my_score:= 10 
+    fmt.println("before:", my_score)
 
-    fmt.println("player name:", g1.name)
-    fmt.println("player score:", g1.score)
+    change_val(&my_score)
+    fmt.println("after:", my_score) 
 }
-
