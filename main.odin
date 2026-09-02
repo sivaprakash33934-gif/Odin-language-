@@ -2,14 +2,47 @@ package main
 
 import "core:fmt"
 
-change_val :: proc(num: ^int) {
-    num^ = 100 
+Hero :: struct {
+    name : string ,
+    health : int , 
+    attack : int ,
 }
 
-main :: proc() {
-    my_score:= 10 
-    fmt.println("before:", my_score)
 
-    change_val(&my_score)
-    fmt.println("after:", my_score) 
+take_damage :: proc(target: ^Hero, damage: int) {
+    target.health -= damage
+    if target.health < 0 {
+        target.health = 0
+    }
+}
+
+
+main :: proc() {
+    player := Hero{name = "thor", health = 100, attack = 25}
+    monster := Hero{name = "goblin", health = 60, attack = 15}
+
+    fmt.println("--- ⚔️ BATTLE START ⚔️ ---")
+
+
+    for player.health > 0 && monster.health > 0 {
+         take_damage(&monster, player.attack)
+         fmt.println(player.name, "attacked", monster.name, "health:", monster.health)
+        
+         if monster.health <= 0 {
+            break
+         }
+
+            take_damage(&player, monster.attack)
+            fmt.println(monster.name, "attacked", player.name, "health:", player.health)
+            fmt.println("------------------------")
+    }
+    
+    
+    if player.health > 0 {
+        fmt.println("🏆", player.name, "won the battle!")
+    } else {
+        fmt.println("💀 Monster defeated you!")
+    }
+
+
 }
