@@ -2,11 +2,15 @@ package main
 
 import "core:fmt"
 
-main :: proc() {
-    
-    names: [3]string = {"Arun", "Bala", "Chandru"}
-
-    for val in names {
-        fmt.println( " names ", val)
-    }
+Game :: struct {
+    name : string , 
+    score : int ,
 }
+
+main :: proc() {
+    g1 := Game{name = "sive", score = 98}
+
+    fmt.println("player name:", g1.name)
+    fmt.println("player score:", g1.score)
+}
+
